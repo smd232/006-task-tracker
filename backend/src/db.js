@@ -1,11 +1,16 @@
-// db.js: the ONE place where we connect to MongoDB Atlas
 const mongoose = require("mongoose");
+let connection;
 
-async function connectDB() {
+function connectDB() {
   const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("Missing MONGODB_URI. Check your .env file.");
-  await mongoose.connect(uri);
-  console.log("Connected to MongoDB");
+  if (!uri) return Promise.reject(new Error("Missing MONGODB_URI"));
+  if (!connection) {
+    connection = mongoose.connect(uri).catch((error) => {
+      connection = null;
+      throw error;
+    });
+  }
+  return connection;
 }
 
 module.exports = connectDB;

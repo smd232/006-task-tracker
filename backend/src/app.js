@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const tasksRouter = require("./routes/tasks");
+const connectDB = require("./db");
 
 const app = express();
 
@@ -10,7 +11,14 @@ app.use(cors({ origin }));  // who may call us
 app.use(express.json());    // read JSON bodies
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
-app.use("/api/tasks", tasksRouter);
+app.use("/api/tasks", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+}, tasksRouter);
 
 // Anything else: a clean JSON 404
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
