@@ -1,12 +1,12 @@
 # Student Task Tracker
 
-Student: ____________  Roll no: ______  Option: A (Student Task Tracker)
+Student: Syeda Maryam Roll no: 006  Option: A (Student Task Tracker)
 Stack: React (Vite), Node.js + Express, MongoDB Atlas, Vercel + Render
 
 ## Live links
-- App (Vercel): https://
-- API (Render): https://
-- GitHub: https://github.com/
+- App (Vercel): https://006-task-tracker-web.vercel.app
+- API (Vercel): https://006-task-tracker.vercel.app/api/tasks
+- GitHub: https://github.com/smd232/006-task-tracker
 
 ## Run it locally
 Backend:
